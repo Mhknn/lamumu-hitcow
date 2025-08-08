@@ -1,0 +1,39 @@
+*{box-sizing:border-box}html,body{height:100%;margin:0;background:#111;font-family:system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#fff}
+.console{
+  width:min(95vw,720px);
+  margin:20px auto;
+  background:linear-gradient(180deg,#ff9fd4,#ff7dc3 50%,#ff6dbd);
+  border:6px solid #e86fb2;
+  border-radius:28px;
+  box-shadow:0 20px 60px rgba(255,90,170,.35), inset 0 8px 14px rgba(255,255,255,.25);
+  padding:12px 18px 26px;
+  position:relative;
+}
+.brand{
+  text-align:center;
+  font-weight:900;
+  letter-spacing:.5px;
+  color:#3b0f26;
+  text-shadow:0 1px 0 #ffd9ec;
+  margin-bottom:8px;
+  font-size:20px;
+}
+.screen-wrap{
+  background:#0a0b16;
+  border:6px solid #2d0f22;
+  border-radius:16px;
+  padding:10px;
+  position:relative;
+}
+canvas{width:100%;height:auto;display:block;background:#050914;border-radius:8px}
+#hud{
+  position:absolute;left:18px;top:12px;display:flex;gap:16px;font-size:14px;opacity:.9;color:#bfe3ff
+}
+#overlay{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:linear-gradient(180deg,rgba(10,11,22,.85),rgba(5,9,20,.85));
+  text-align:center;padding:20px;border-radius:10px
+}
+#overlay h1{margin:0 0 8px;font-size:28px}
+#overlay .sub{margin:0 0 12px;color:#c4f0ff;opacity:.9}
+#overlay .controls{font-size:14px;color:#bcdcff}

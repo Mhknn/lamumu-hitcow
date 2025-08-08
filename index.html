@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Cow Shooter — commondotxyz</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Keys grid: perfect alignment */
+    .controls-legend{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding:0 8px;color:#2b0b1d}
+    .dpad{display:flex;flex-direction:column;gap:6px}
+    .dpad .row{display:flex;gap:6px;justify-content:center}
+    .btn{width:28px;height:28px;border-radius:8px;background:#ffc6e5;border:3px solid #da6eac;box-shadow:inset 0 2px 0 #ffe6f3}
+    .btn.up{margin:auto}
+    .btn.left::after{content:'←';display:block;text-align:center;line-height:22px;color:#6f1542}
+    .btn.right::after{content:'→';display:block;text-align:center;line-height:22px;color:#6f1542}
+    .btn.up::after{content:'↑';display:block;text-align:center;line-height:22px;color:#6f1542}
+    .keys{display:grid;grid-template-columns:90px auto;column-gap:10px;row-gap:8px;align-items:center}
+    .keycap{min-width:90px;text-align:center;padding:4px 12px;border:3px solid #da6eac;border-radius:8px;background:#ffd9ec;box-shadow:inset 0 2px 0 #ffe6f3;font-weight:800}
+    .label{font-size:12px;color:#3b0f26;opacity:.9;line-height:14px;align-self:center}
+    .label-vertical{display:flex;flex-direction:column;gap:2px;align-items:flex-start}
+    .lamumu-under{
+      margin:6px auto 0;text-align:center;font-weight:900;letter-spacing:1px;font-size:18px;
+      background:linear-gradient(90deg,#ff6dbd,#ffb86b,#7dd3fc,#a78bfa);
+      -webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 1px 0 rgba(255,255,255,.35);
+    }
+    /* Bottom image as-is (no crop) */
+    .bottomplate{margin:10px auto 0;width:100%;border:3px solid #da6eac;border-radius:12px;overflow:hidden;background:#ffd9ec;
+      box-shadow:inset 0 2px 0 #ffe6f3, 0 2px 6px rgba(0,0,0,.08)}
+    .bottom-img{display:block;width:100%;height:auto}
+    @media (max-width:520px){.keys{grid-template-columns:80px auto}.keycap{min-width:80px}}
+  </style>
+</head>
+<body>
+  <div class="console">
+    <div class="brand">commondotxyz</div>
+    <div class="screen-wrap">
+      <canvas id="game" width="420" height="300"></canvas>
+      <div id="hud">
+        <div class="score">Score: <span id="score">0</span></div>
+        <div class="lives">Lives: <span id="lives">2</span></div>
+      </div>
+      <div id="overlay">
+        <h1>Cow Shooter</h1>
+        <p class="sub">Press ENTER to start</p>
+        <div class="controls">
+          SPACE fires • Arrows/WASD move • Missed planes cost a life
+        </div>
+      </div>
+    </div>
+    <div class="lamumu-under">LAMUMU</div>
+    <div class="controls-legend">
+      <div class="dpad">
+        <div class="btn up"></div>
+        <div class="row">
+          <div class="btn left"></div>
+          <div class="btn right"></div>
+        </div>
+      </div>
+      <div class="keys" role="presentation">
+        <span class="keycap">SPACE</span>
+        <span class="label">shoot</span>
+        <span class="keycap">ENTER</span>
+        <span class="label label-vertical"><span>start</span><span>restart</span></span>
+      </div>
+    </div>
+</div>
+
+  <script src="game.js"></script>
+</body>
+</html>
